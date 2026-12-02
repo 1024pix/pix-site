@@ -10,13 +10,21 @@ definePageMeta({
   layout: 'empty',
 });
 
-const { localeCookie, getBestMatchingLocaleName } = useLocaleCookie();
-const locale = localeCookie.value;
+const appConfig = useAppConfig();
+const { localeCookie, getBestMatchingLocale } = useLocaleCookie();
 const router = useRouter();
 
+const locale = computed(() => {
+  if (!localeCookie.value) return undefined;
+
+  const bestMatchingLocale = getBestMatchingLocale(localeCookie.value);
+  if (bestMatchingLocale.domain !== appConfig.domainOrg) return undefined;
+
+  return bestMatchingLocale;
+});
+
 onBeforeMount(() => {
-  if (localeCookie.value) {
-    return router.replace(`/${getBestMatchingLocaleName(localeCookie.value)}/`);
-  }
+  if (!locale.value) return;
+  return router.replace(`/${locale.value.code}/`);
 });
 </script>

@@ -10,7 +10,7 @@ const baseConfig = {
   detectBrowserLanguage: false,
 };
 
-export function generateConfig(reachableLocales) {
+export function generateConfig(reachableLocales: ReachableLocale[]) {
   const config = { ...baseConfig };
 
   if (process.env.SITE_DOMAIN === 'FR') {
@@ -24,4 +24,13 @@ export function generateConfig(reachableLocales) {
   }
 
   return config;
+}
+
+export interface ReachableLocale {
+  code: string
+  language: string
+  file: string
+  name: string
+  icon: string
+  domain: string
 }
