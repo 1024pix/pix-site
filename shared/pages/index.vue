@@ -12,12 +12,11 @@ definePageMeta({
 
 const { localeCookie, getBestMatchingLocaleName } = useLocaleCookie();
 const locale = localeCookie.value;
+const router = useRouter();
 
 onBeforeMount(() => {
-  const router = useRouter();
-
-  if (locale) {
-    return router.replace(`/${getBestMatchingLocaleName(locale)}/`);
+  if (localeCookie.value) {
+    return router.replace(`/${getBestMatchingLocaleName(localeCookie.value)}/`);
   }
 });
 </script>
