@@ -37,7 +37,7 @@
     "@slicemachine/adapter-nuxt": "0.3.36",
     "@testing-library/vue": "8.1.0",
     "@types/node": "20.11.20",
-    "@vue/test-utils": "2.4.4",
+    "@vue/test-utils": "2.6.0",
     "@vueuse/core": "10.8.0",
     "@vueuse/integrations": "10.8.0",
     "@vueuse/nuxt": "10.8.0",
