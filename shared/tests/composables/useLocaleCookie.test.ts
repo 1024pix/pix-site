@@ -3,7 +3,13 @@ import { mockNuxtImport } from '@nuxt/test-utils/runtime';
 
 import useLocaleCookie from '../../composables/useLocaleCookie';
 
-const availableLocaleNames = ['en', 'fr', 'fr-fr', 'fr-be'];
+const availableLocales = [
+  { code: 'en' },
+  { code: 'fr' },
+  { code: 'fr-fr' },
+  { code: 'fr-be' },
+];
+const availableLocaleNames = availableLocales.map(({ code }) => code);
 const availableLocaleCanonicalNames = availableLocaleNames.map(localeName => new Intl.Locale(localeName).toString());
 
 mockNuxtImport('useCookie', () => {
@@ -21,6 +27,7 @@ mockNuxtImport('useRuntimeConfig', () => {
   return () => ({
     public: {
       siteDomain: 'ORG',
+      availableLocales,
       availableLocaleNames,
       availableLocaleCanonicalNames,
     },
@@ -80,55 +87,56 @@ describe('#useLocaleCookie', () => {
     });
   });
 
-  describe('getBestMatchingLocaleName', () => {
+  describe('getBestMatchingLocale', () => {
     describe('when wanted locale is available', () => {
-      test('returns the same locale name', () => {
+      test('returns the matching locale', () => {
         // given
-        const { getBestMatchingLocaleName } = useLocaleCookie();
+        const { getBestMatchingLocale } = useLocaleCookie();
 
         // when
-        const matchingLocaleName = getBestMatchingLocaleName('fr-fr');
+        const matchingLocale = getBestMatchingLocale('fr-fr');
 
         // then
-        expect(matchingLocaleName).toEqual('fr-fr');
+        expect(matchingLocale).toEqual({ code: 'fr-fr' });
       });
     });
+
     describe('when wanted locale is available but not written in canonical form', () => {
-      test('returns the same locale name', () => {
+      test('returns the matching locale', () => {
         // given
-        const { getBestMatchingLocaleName } = useLocaleCookie();
+        const { getBestMatchingLocale } = useLocaleCookie();
 
         // when
-        const matchingLocaleName = getBestMatchingLocaleName('fr-BE');
+        const matchingLocale = getBestMatchingLocale('fr-BE');
 
         // then
-        expect(matchingLocaleName).toEqual('fr-BE');
+        expect(matchingLocale).toEqual({ code: 'fr-be' });
       });
     });
 
     describe('when wanted locale is unavailable but an available locale with same language is', () => {
-      test('returns the same locale name', () => {
+      test('returns the languages’s locale', () => {
         // given
-        const { getBestMatchingLocaleName } = useLocaleCookie();
+        const { getBestMatchingLocale } = useLocaleCookie();
 
         // when
-        const matchingLocaleName = getBestMatchingLocaleName('en-us');
+        const matchingLocale = getBestMatchingLocale('en-us');
 
         // then
-        expect(matchingLocaleName).toEqual('en');
+        expect(matchingLocale).toEqual({ code: 'en' });
       });
     });
 
     describe('when wanted locale is unavailable and no available locale with same language is', () => {
-      test('returns the first available locale name', () => {
+      test('returns the first available locale', () => {
         // given
-        const { getBestMatchingLocaleName } = useLocaleCookie();
+        const { getBestMatchingLocale } = useLocaleCookie();
 
         // when
-        const matchingLocaleName = getBestMatchingLocaleName('nl-be');
+        const matchingLocale = getBestMatchingLocale('nl-be');
 
         // then
-        expect(matchingLocaleName).toEqual('en');
+        expect(matchingLocale).toEqual({ code: 'en' });
       });
     });
   });

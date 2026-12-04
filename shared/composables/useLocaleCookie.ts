@@ -1,3 +1,5 @@
+import type { ReachableLocale } from '~/i18n.config';
+
 const LOCALE_COOKIE_NAME = 'locale';
 
 export default function useLocaleCookie() {
@@ -8,6 +10,8 @@ export default function useLocaleCookie() {
   const domainOrgUrl = new URL(appConfig.domainOrg);
 
   const availableLocaleCanonicalNames = runtimeConfig.public.availableLocaleCanonicalNames as Array<string>;
+  const availableLocalesByCanonicalName = new Map((runtimeConfig.public.availableLocales as ReachableLocale[]).map(availableLocale => [new Intl.Locale(availableLocale.code).toString(), availableLocale]));
+  const defaultLocale = runtimeConfig.public.availableLocales[0] as ReachableLocale;
 
   const previousLocaleCookieToDelete = useCookie(LOCALE_COOKIE_NAME, {
     maxAge: 31536000, // 1 year
@@ -45,9 +49,26 @@ export default function useLocaleCookie() {
     return availableLocaleCanonicalNames[0];
   }
 
+  function getBestMatchingLocale(localeName: string) {
+    const locale = new Intl.Locale(localeName);
+    const canonicalLocaleName = locale.toString();
+
+    if (availableLocalesByCanonicalName.has(canonicalLocaleName)) {
+      return availableLocalesByCanonicalName.get(canonicalLocaleName) as ReachableLocale;
+    }
+
+    const { language } = locale;
+    if (availableLocalesByCanonicalName.has(language)) {
+      return availableLocalesByCanonicalName.get(language) as ReachableLocale;
+    }
+
+    return defaultLocale;
+  }
+
   return {
     localeCookie,
     setLocaleCookie,
     getBestMatchingLocaleName,
+    getBestMatchingLocale,
   };
 }
