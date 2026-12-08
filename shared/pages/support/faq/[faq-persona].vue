@@ -105,8 +105,9 @@ const { data } = await useAsyncData(async () => {
 
     const queryPosts = await client.getAllByType('support__faq_post', { lang: i18nLocale.value });
 
-    const contactForm = queryPersona.data.contact_form_link.id
-      ? await client.getByID(queryPersona.data.contact_form_link.id, { lang: i18nLocale.value })
+    const contactFormLink = queryPersona.data.contact_form_link;
+    const contactForm = contactFormLink.id && !contactFormLink.isBroken
+      ? await client.getByID(contactFormLink.id, { lang: i18nLocale.value })
       : null;
 
     return {
