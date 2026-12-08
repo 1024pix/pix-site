@@ -37,6 +37,8 @@ const backLink = computed(() => {
   return `${localeUrl}/support/${route.params.parent_persona}/${route.params.current_persona}`;
 });
 
+const isValidLink = link => Boolean(link?.id) && !link.isBroken;
+
 /* Fetch post data */
 const { data } = await useAsyncData(async () => {
   try {
@@ -46,9 +48,15 @@ const { data } = await useAsyncData(async () => {
       lang: i18nLocale.value,
     });
 
-    const contactForm = document.data.contact_form_link.id
-      ? await client.getByID(document.data.contact_form_link.id, { lang: i18nLocale.value })
-      : currentPersona.data.contact_form_link;
+    const postContactFormLink = document.data.contact_form_link;
+    const personaContactFormLink = currentPersona.data.contact_form_link;
+
+    let contactForm = null;
+    if (isValidLink(postContactFormLink)) {
+      contactForm = await client.getByID(postContactFormLink.id, { lang: i18nLocale.value });
+    } else if (isValidLink(personaContactFormLink)) {
+      contactForm = personaContactFormLink;
+    }
 
     return {
       content: document.data,
@@ -60,9 +68,13 @@ const { data } = await useAsyncData(async () => {
     };
   } catch (err) {
     console.warn(err);
-    error({ statusCode: 404, message: 'Page not found' });
+    return null;
   }
 });
+
+if (!data.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true });
+}
 
 useSeoMeta({
   title: data.value.content.title[0]?.text,
