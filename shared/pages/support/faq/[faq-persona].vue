@@ -121,9 +121,13 @@ const { data } = await useAsyncData(async () => {
     };
   } catch (err) {
     console.warn(err);
-    error({ statusCode: 404, message: 'Page not found' });
+    return null;
   }
 });
+
+if (!data.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true });
+}
 
 /* Computed */
 const displayPopularPosts = computed(() => {
