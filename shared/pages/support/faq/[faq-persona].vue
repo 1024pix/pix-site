@@ -16,7 +16,7 @@
           <ul class="faq-persona-popular-posts-list">
             <li v-for="popularPost in data.currentPersona.popular_posts" :key="popularPost.post.slug">
               <nuxt-link :to="`${route.path}/${popularPost.post.uid}`">
-                {{ getPostTitle(popularPost.post.uid) }}
+                {{ getPostTitle(popularPost.post) }}
               </nuxt-link>
             </li>
           </ul>
@@ -49,7 +49,7 @@
                           {{ post.sub_category }}
                         </h4>
                         <nuxt-link :to="`${route.path}/${post.post.uid}`">
-                          {{ getPostTitle(post.post.uid) }}
+                          {{ getPostTitle(post.post) }}
                         </nuxt-link>
                       </li>
                     </template>
@@ -96,14 +96,13 @@ const { data } = await useAsyncData(async () => {
   try {
     const queryPersona = await client.getByUID('support__persona_faq', route.params.current_persona, {
       lang: i18nLocale.value,
+      fetchLinks: ['support__faq_post.title'],
     });
 
     const queryCurrentParentPersona = await client.getSingle('personas_list', { lang: i18nLocale.value });
     const parentPersonaChildrenCount = queryCurrentParentPersona.data.body.find((item) => {
       return item.primary.slug === route.params.parent_persona;
     }).items.length;
-
-    const queryPosts = await client.getAllByType('support__faq_post', { lang: i18nLocale.value });
 
     const contactFormLink = queryPersona.data.contact_form_link;
     const contactForm = contactFormLink.id && !contactFormLink.isBroken
@@ -115,7 +114,6 @@ const { data } = await useAsyncData(async () => {
         uid: queryPersona.uid,
         ...queryPersona.data,
       },
-      personaPosts: queryPosts,
       parentPersonaChildrenCount,
       contactForm,
     };
@@ -142,15 +140,13 @@ const backLink = computed(() => {
 });
 
 /* Methods */
-const getPostTitle = (uid) => {
-  const post = data.value.personaPosts?.find((post) => {
-    return post.uid === uid;
-  });
-  return post?.data.title[0].text;
+const getPostTitle = (post) => {
+  return post?.data?.title?.[0]?.text;
 };
 
 const displayPost = ({ post }) => {
-  if (!searchInput.value || !getPostTitle(post.uid)) return true;
+  const postTitle = getPostTitle(post);
+  if (!searchInput.value || !postTitle) return true;
 
   const simplifyString = (string) => {
     return string
@@ -161,7 +157,7 @@ const displayPost = ({ post }) => {
       .toLowerCase();
   };
 
-  return simplifyString(getPostTitle(post.uid)).includes(simplifyString(searchInput.value));
+  return simplifyString(postTitle).includes(simplifyString(searchInput.value));
 };
 
 const debouncedTrackingEvent = useDebounceFn((inputValue) => {
