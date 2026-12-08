@@ -1,5 +1,6 @@
 import * as prismic from '@prismicio/client';
 import { linkResolver } from '../../shared/services/link-resolver.js';
+import { getSupportFaqPostRoutes } from '../../shared/services/support-faq-post-routes.js';
 
 export const getRoutesToGenerate = async function ({ locales }) {
   const client = await prismic.createClient('https://pix-site.cdn.prismic.io/api/v2');
@@ -12,6 +13,9 @@ export const getRoutesToGenerate = async function ({ locales }) {
     const { routes: nextPageRoutes } = await getRoutesInPage(client, page, locales);
     routes.push(...nextPageRoutes);
   }
+
+  // FAQ posts are excluded from the query above because the linkResolver can't build their URL
+  routes.push(...(await getSupportFaqPostRoutesToGenerate(client, locales)));
 
   // Is it really needed?
   if (process.env.SITE_DOMAIN === 'FR') {
@@ -68,4 +72,19 @@ async function getRoutesInPage(prismicClient, page, locales) {
     .flatMap(linkResolver);
 
   return { totalPages, routes };
+}
+
+async function getSupportFaqPostRoutesToGenerate(prismicClient, locales) {
+  const localesToBuild = locales.map(({ code }) => code);
+
+  const personasLists = await prismicClient.getAllByType('personas_list', {
+    filters: [prismic.filter.at('document.tags', ['pix-site'])],
+    lang: '*',
+  });
+  const faqPersonas = await prismicClient.getAllByType('support__persona_faq', { lang: '*' });
+
+  return getSupportFaqPostRoutes({
+    personasLists: personasLists.filter(({ lang }) => localesToBuild.includes(lang)),
+    faqPersonas,
+  });
 }
