@@ -1,5 +1,27 @@
 # pix-site Changelog
 
+## v5.40.1 (08/12/2026)
+
+
+### :building_construction: Tech
+- [#873](https://github.com/1024pix/pix-site/pull/873) [TECH] Ajout de dependency-track.
+
+### :bug: Correction
+- [#881](https://github.com/1024pix/pix-site/pull/881) [BUGFIX] Réparer le pré-rendu Nuxt des pages de FAQ support.
+- [#878](https://github.com/1024pix/pix-site/pull/878) [BUGFIX] Erreur de redirection dans la bannière vers le .org avec la locale "fr-fr" (PIX-25260).
+
+### :arrow_up: Montée de version
+- [#880](https://github.com/1024pix/pix-site/pull/880) [BUMP] Update dependency chart.js to v4.6.2 (pix-site,pix-pro).
+- [#879](https://github.com/1024pix/pix-site/pull/879) [BUMP] Update dependency @vue/test-utils to v2.6.0 (shared,pix-site,pix-pro).
+- [#869](https://github.com/1024pix/pix-site/pull/869) [BUMP] Update dependency @nuxt/kit to v3.21.11 (pix-site,pix-pro).
+- [#877](https://github.com/1024pix/pix-site/pull/877) [BUMP] Update dependency @element-plus/nuxt to v1.2.0 (pix-site,pix-pro).
+- [#876](https://github.com/1024pix/pix-site/pull/876) [BUMP] Update dependency vue-chartjs to v5.3.7 (pix-site,pix-pro).
+- [#875](https://github.com/1024pix/pix-site/pull/875) [BUMP] Update dependency vue-chartjs to v5.3.6 (pix-site,pix-pro).
+- [#874](https://github.com/1024pix/pix-site/pull/874) [BUMP] Update dependency @testing-library/vue to v8.1.0 (pix-site).
+- [#872](https://github.com/1024pix/pix-site/pull/872) [BUMP] Update dependency @nuxtjs/prismic to v3.4.8 (pix-site,pix-pro).
+- [#867](https://github.com/1024pix/pix-site/pull/867) [BUMP] Pin dependency @nuxt/eslint to 1.17.0 (root).
+- [#862](https://github.com/1024pix/pix-site/pull/862) [BUMP] Update dependency vue-chartjs to v5.3.4 (pix-site).
+
 ## v5.40.0 (17/11/2026)
 
 
