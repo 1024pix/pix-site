@@ -33,7 +33,7 @@
             v-if="menuItem.url"
             class="navigation-zone-list-link__item"
             :to="getEnvironmentUrl(menuItem.url)"
-            active-class="current-active-link"
+            :class="{ 'current-active-link': isActiveLink(menuItem.url) }"
           >
             <img
               v-if="menuItem.beforeIcon"
@@ -61,6 +61,7 @@
 
 <script setup>
 const route = useRoute();
+const runtimeConfig = useRuntimeConfig();
 const { getEnvironmentUrl } = useEnvironmentUrl();
 
 const props = defineProps({
@@ -96,26 +97,29 @@ const toggleDropdown = (dropdownIndex) => {
   }
 };
 
-const subIsActive = (subNavigationLinks) => {
-  const paths = subNavigationLinks
-    .flatMap(subNavigationLink => subNavigationLink.links)
-    .filter((link) => {
-      if (!link.url) {
-        console.warn('Missing url for link', link);
-        return false;
-      }
+const normalizePath = path => path.replace(/\/+$/, '') || '/';
 
-      return true;
-    })
-    .map((link) => {
-      const splittedLink = link.url.split('/');
-      const linkIndex = splittedLink.length - 1;
-      return splittedLink[linkIndex];
-    });
-  return paths.some((path) => {
-    return path.length && route.path.includes(path);
-  });
+// "/", "/fr", "/fr-be"… must only be active on the home page itself, not on every page below them
+const isHomePath = (path) => {
+  const segments = path.split('/').filter(Boolean);
+  const localeNames = runtimeConfig.public.availableLocaleNames ?? [];
+  return segments.length === 0 || (segments.length === 1 && localeNames.includes(segments[0]));
 };
+
+const isActiveLink = (url) => {
+  if (!url) return false;
+
+  const isInternalLink = url.startsWith('/') || url.startsWith(String(runtimeConfig.public.site));
+  if (!isInternalLink) return false;
+
+  const linkPath = normalizePath(new URL(url, 'https://localhost').pathname);
+  const currentPath = normalizePath(route.path);
+
+  if (isHomePath(linkPath)) return currentPath === linkPath;
+  return currentPath === linkPath || currentPath.startsWith(`${linkPath}/`);
+};
+
+const subIsActive = sections => sections.flatMap(section => section.links).some(link => isActiveLink(link.url));
 
 const handleSubLinkClick = () => {
   toggleDropdown(-1);

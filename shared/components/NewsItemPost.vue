@@ -4,7 +4,7 @@
       <prismic-rich-text class="news-item-post__title" :field="newsItem.data.title" />
       <p class="news-item-post__meta">
         <span :class="`news-item-post__category ${`news-item-card__category--${categoryLabel}`}`">
-          {{ $t(categoryLabel) }}
+          {{ t(categoryLabel) }}
         </span>
         •
         <span class="news-item-post__date">{{ date }}</span>
@@ -24,7 +24,7 @@
 <script setup>
 import { useDateFormat } from '@vueuse/core';
 
-const { locale: i18nLocale } = useI18n();
+const { locale: i18nLocale, t } = useI18n();
 
 const { customPrismicRichTextSerializer } = usePrismicRichTextSerializer();
 
@@ -37,11 +37,12 @@ const props = defineProps({
 
 const categoryLabel = props.newsItem.data.category.toLowerCase();
 
+// first_publication_date is null only for never-published documents shown in Prismic preview
 const date = props.newsItem.first_publication_date
-  ? 'Preview'
-  : useDateFormat(props.newsItem.data.date, 'DD MMMM YYYY', {
+  ? useDateFormat(props.newsItem.data.date, 'DD MMMM YYYY', {
       locales: i18nLocale.value,
-    });
+    })
+  : 'Preview';
 </script>
 
 <style lang="scss">
