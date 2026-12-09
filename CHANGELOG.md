@@ -1,5 +1,11 @@
 # pix-site Changelog
 
+## v5.41.1 (09/12/2026)
+
+
+### :bug: Correction
+- [#884](https://github.com/1024pix/pix-site/pull/884) [BUGFIX] Réparer la date d'article et le lien actif du menu principal.
+
 ## v5.41.0 (09/12/2026)
 
 
