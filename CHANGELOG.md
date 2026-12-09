@@ -1,5 +1,12 @@
 # pix-site Changelog
 
+## v5.41.0 (09/12/2026)
+
+
+### :arrow_up: Montée de version
+- [#883](https://github.com/1024pix/pix-site/pull/883) [BUMP] Update dependency element-plus to v2.14.9 (pix-site,pix-pro).
+- [#882](https://github.com/1024pix/pix-site/pull/882) [BUMP] Update dependency @element-plus/nuxt to v1.2.1 (pix-site,pix-pro).
+
 ## v5.40.1 (08/12/2026)
 
 
