@@ -43,7 +43,7 @@
     "@vueuse/nuxt": "10.8.0",
     "chart.js": "4.6.2",
     "element-plus": "2.14.9",
-    "focus-trap": "7.5.4",
+    "focus-trap": "7.8.0",
     "happy-dom": "^13.6.2",
     "nuxt": "^3.7.3",
     "nuxt-image-prismic-fix": "1.7.2",
