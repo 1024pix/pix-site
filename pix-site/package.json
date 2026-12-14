@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^22.16.0"
+    "node": "^22.24.0"
   },
   "scripts": {
     "clean": "rm -rf .nuxt .output dist build",
@@ -36,7 +36,7 @@
     "@playwright/test": "1.65.2",
     "@slicemachine/adapter-nuxt": "0.3.36",
     "@testing-library/vue": "8.1.0",
-    "@types/node": "20.11.20",
+    "@types/node": "20.19.43",
     "@vue/test-utils": "2.6.0",
     "@vueuse/core": "10.11.1",
     "@vueuse/integrations": "10.11.1",

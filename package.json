@@ -9,7 +9,7 @@
   "license": "ISC",
   "private": true,
   "engines": {
-    "node": "^22.16.0"
+    "node": "^22.24.0"
   },
   "devDependencies": {
     "@nuxt/eslint": "1.17.0",
