@@ -40,7 +40,7 @@ defineI18nRoute({
     'nl-be': '/support/form/[slug]',
     es: '/support/form/[slug]',
     it: '/support/form/[slug]',
-    'de-AT': '/support/form/[slug]',
+    'de-at': '/support/form/[slug]',
   },
 });
 

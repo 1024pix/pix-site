@@ -50,13 +50,13 @@ export default {
       'Ihr Browser unterstützt keine iframes. Das Kontaktformular kann nicht angezeigt werden. Bitte verwenden Sie eine andere Kontaktmethode (Telefon, Fax usw.)',
   },
   'preview-page-load': 'Vorschauseite wird geladen...',
-  'home-page-url': `${process.env.DOMAIN_ORG}/de-AT/`,
+  'home-page-url': `${process.env.DOMAIN_ORG}/de-at/`,
   'error-content': `
     <p>Hoppla! Es ist ein Problem aufgetreten, aber keine Panik!</p>
     <p>Sie können zur
-    <a href="${process.env.DOMAIN_ORG}/de-AT/">Startseite</a> zurückkehren.
+    <a href="${process.env.DOMAIN_ORG}/de-at/">Startseite</a> zurückkehren.
     <br/>Wenn Sie Hilfe benötigen, können Sie den
-    <a href="https://support.pix.org/de-AT/support/home">Support</a> konsultieren.
+    <a href="https://support.pix.org/de-at/support/home">Support</a> konsultieren.
     </p>`,
   'locale-suggestion-banner-text':
     'Sie scheinen sich nicht in Österreich zu befinden. Möchten Sie auf die <a href="{domainOrgUrl}">internationale Pix-Website</a> zugreifen?',

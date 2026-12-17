@@ -4,7 +4,7 @@ import * as frBe from '../translations/fr-be.js';
 import * as frFr from '../translations/fr-fr.js';
 import * as es from '../translations/es.js';
 import * as it from '../translations/it.js';
-import * as deAt from '../translations/de-AT.js';
+import * as deAt from '../translations/de-at.js';
 import { DOCUMENTS, TAGS } from './document-fetcher';
 
 const newsPagePrefixes = {
@@ -32,7 +32,7 @@ const newsPagePrefixes = {
     it.default['news-page-prefix'].body?.static
     || it.default['news-page-prefix'].b?.s
     || it.default['news-page-prefix'],
-  'de-AT':
+  'de-at':
     deAt.default['news-page-prefix'].body?.static
     || deAt.default['news-page-prefix'].b?.s
     || deAt.default['news-page-prefix'],

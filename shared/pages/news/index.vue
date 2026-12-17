@@ -52,7 +52,7 @@ defineI18nRoute({
     'nl-be': '/actualites',
     es: '/actualidad',
     it: '/notizie',
-    'de-AT': '/aktuelles',
+    'de-at': '/aktuelles',
   },
 });
 

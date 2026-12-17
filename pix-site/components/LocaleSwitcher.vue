@@ -61,7 +61,7 @@ const { setLocaleCookie } = useLocaleCookie();
 const { localeProperties, t } = useI18n();
 
 const internationalSubmenuLocaleDefinitions = availableLocales
-  .filter(localeDefinition => ['fr', 'en', 'it', 'es', 'de-AT'].includes(localeDefinition.code));
+  .filter(localeDefinition => ['fr', 'en', 'it', 'es', 'de-at'].includes(localeDefinition.code));
 const nonInternationalSubmenuLocaleDefinitions = availableLocales
   .filter(localeDefinition => ['fr-fr', 'fr-be', 'nl-be'].includes(localeDefinition.code));
 

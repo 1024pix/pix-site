@@ -18,6 +18,11 @@ describe('linkResolver', () => {
       uid: 'test-uid',
       expectedUrl: '/en/test-uid',
     },
+    {
+      lang: 'de-at',
+      uid: 'test-uid',
+      expectedUrl: '/de-at/test-uid',
+    },
   ];
 
   testCases.forEach(({ lang, uid, expectedUrl }) => {
@@ -46,6 +51,11 @@ describe('linkResolver', () => {
         lang: 'en',
         uid: 'test-uid',
         expectedUrl: '/en/news/test-uid',
+      },
+      {
+        lang: 'de-at',
+        uid: 'test-uid',
+        expectedUrl: '/de-at/aktuelles/test-uid',
       },
     ];
 
@@ -76,6 +86,11 @@ describe('linkResolver', () => {
         tags: [TAGS.INDEX],
         lang: 'en',
         expectedUrl: '/en/',
+      },
+      {
+        tags: [TAGS.INDEX],
+        lang: 'de-at',
+        expectedUrl: '/de-at/',
       },
     ];
 

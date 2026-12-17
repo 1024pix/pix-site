@@ -39,7 +39,7 @@ export const getRoutesToGenerate = async function ({ locales }) {
     // Added for consistency but it doesn’t seem to be needed
     routes.push('/es/actualidad/');
     routes.push('/it/notizie/');
-    routes.push('/de-AT/aktuelles/');
+    routes.push('/de-at/aktuelles/');
   }
 
   console.info(`${routes.length} routes will be generated`);

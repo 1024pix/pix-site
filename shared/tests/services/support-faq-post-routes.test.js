@@ -74,6 +74,20 @@ describe('getSupportFaqPostRoutes', () => {
     expect(routes).toEqual(['/fr-be/support/citoyen-ne/citoyen-ne/post-1']);
   });
 
+  test('it should prefix routes with the de-at locale', () => {
+    // given
+    const personasLists = [
+      buildPersonasList({ lang: 'de-at', parentPersonas: [{ slug: 'privatperson', subPersonaUids: ['privatperson'] }] }),
+    ];
+    const faqPersonas = [buildFaqPersona({ uid: 'privatperson', lang: 'de-at', categoryPostUids: ['post-1'] })];
+
+    // when
+    const routes = getSupportFaqPostRoutes({ personasLists, faqPersonas });
+
+    // then
+    expect(routes).toEqual(['/de-at/support/privatperson/privatperson/post-1']);
+  });
+
   test('it should include popular posts only once', () => {
     // given
     const personasLists = [
