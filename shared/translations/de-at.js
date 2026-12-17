@@ -31,7 +31,7 @@ export default {
   'news-page-prefix': 'aktuelles',
   'news-page-title': 'Aktuelles',
   'news-page-title-level-two': 'Liste der Neuigkeiten',
-  'news-page-no-news': 'Es gibt noch keine Neuigkeiten',
+  'news-page-no-news': 'Es gibt noch keine Neuigkeiten in dieser Sprache.',
   announcement: 'Ankündigung',
   engineering: 'Technik',
   event: 'Veranstaltung',

@@ -20,20 +20,18 @@
         </li>
       </ul>
 
-      <ul class="news__list">
-        <template v-if="filteredNewsItems.length">
-          <news-item-card
-            v-for="item in filteredNewsItems"
-            :key="item.uid"
-            :slice="item.data"
-            :tags="item.tags"
-            :uid="item.uid"
-          />
-        </template>
-        <template v-else>
-          <p>{{ t('news-page-no-news') }}</p>
-        </template>
+      <ul v-if="filteredNewsItems.length" class="news__list">
+        <news-item-card
+          v-for="item in filteredNewsItems"
+          :key="item.uid"
+          :slice="item.data"
+          :tags="item.tags"
+          :uid="item.uid"
+        />
       </ul>
+      <p v-else class="news__no-news">
+        {{ t('news-page-no-news') }}
+      </p>
     </main>
   </div>
 </template>
@@ -126,6 +124,10 @@ const filteredNewsItems = computed(() => {
       }
     }
   }
+  &__no-news {
+    text-align: center;
+  }
+
   &__filters {
     display: flex;
     flex-wrap: wrap;
