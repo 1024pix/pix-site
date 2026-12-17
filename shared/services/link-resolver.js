@@ -5,6 +5,7 @@ import * as frFr from '../translations/fr-fr.js';
 import * as es from '../translations/es.js';
 import * as it from '../translations/it.js';
 import * as deAt from '../translations/de-at.js';
+import * as nlBe from '../translations/nl-be.js';
 import { DOCUMENTS, TAGS } from './document-fetcher';
 
 const newsPagePrefixes = {
@@ -36,6 +37,10 @@ const newsPagePrefixes = {
     deAt.default['news-page-prefix'].body?.static
     || deAt.default['news-page-prefix'].b?.s
     || deAt.default['news-page-prefix'],
+  'nl-be':
+    nlBe.default['news-page-prefix'].body?.static
+    || nlBe.default['news-page-prefix'].b?.s
+    || nlBe.default['news-page-prefix'],
 };
 
 export function linkResolver(doc) {

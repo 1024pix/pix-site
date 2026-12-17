@@ -40,6 +40,7 @@ export const getRoutesToGenerate = async function ({ locales }) {
     routes.push('/es/actualidad/');
     routes.push('/it/notizie/');
     routes.push('/de-at/aktuelles/');
+    routes.push('/nl-be/nieuws/');
   }
 
   console.info(`${routes.length} routes will be generated`);

@@ -21,7 +21,7 @@ defineI18nRoute({
     fr: '/actualites/[slug]',
     'fr-fr': '/actualites/[slug]',
     'fr-be': '/actualites/[slug]',
-    'nl-be': '/actualites/[slug]',
+    'nl-be': '/nieuws/[slug]',
     es: '/actualidad/[slug]',
     it: '/notizie/[slug]',
     'de-at': '/aktuelles/[slug]',

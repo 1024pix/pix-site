@@ -57,6 +57,11 @@ describe('linkResolver', () => {
         uid: 'test-uid',
         expectedUrl: '/de-at/aktuelles/test-uid',
       },
+      {
+        lang: 'nl-be',
+        uid: 'test-uid',
+        expectedUrl: '/nl-be/nieuws/test-uid',
+      },
     ];
 
     testCases.forEach(({ lang, uid, expectedUrl }) => {
