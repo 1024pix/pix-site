@@ -1,6 +1,8 @@
 import * as prismic from '@prismicio/client';
-import { linkResolver } from '../../shared/services/link-resolver.js';
+import { getNewsPageUrl, linkResolver } from '../../shared/services/link-resolver.js';
 import { getSupportFaqPostRoutes } from '../../shared/services/support-faq-post-routes.js';
+
+const NEWS_ITEM_TYPE = 'news_item';
 
 export const getRoutesToGenerate = async function ({ locales }) {
   const client = await prismic.createClient('https://pix-site.cdn.prismic.io/api/v2');
@@ -14,13 +16,18 @@ export const getRoutesToGenerate = async function ({ locales }) {
     routes.push(...nextPageRoutes);
   }
 
+  // News items are excluded from the query above because the news page lists them whatever their tags
+  routes.push(...(await getNewsItemRoutesToGenerate(client, locales)));
+
   // FAQ posts are excluded from the query above because the linkResolver can't build their URL
   routes.push(...(await getSupportFaqPostRoutesToGenerate(client, locales)));
+
+  // The news page isn't a Prismic document, so it isn't returned by the query above
+  routes.push(...locales.map(({ code }) => getNewsPageUrl(code)));
 
   // Is it really needed?
   if (process.env.SITE_DOMAIN === 'FR') {
     routes.push('/support/');
-    routes.push('/actualites/');
   }
 
   // Is it really needed?
@@ -31,16 +38,6 @@ export const getRoutesToGenerate = async function ({ locales }) {
     routes.push('/fr-be/support/');
     routes.push('/en/support/');
     routes.push('/nl-be/support/');
-
-    routes.push('/fr/actualites/');
-    routes.push('/fr-be/actualites/');
-    routes.push('/en/news/');
-
-    // Added for consistency but it doesn’t seem to be needed
-    routes.push('/es/actualidad/');
-    routes.push('/it/notizie/');
-    routes.push('/de-at/aktuelles/');
-    routes.push('/nl-be/nieuws/');
   }
 
   console.info(`${routes.length} routes will be generated`);
@@ -57,27 +54,32 @@ async function getRoutesInPage(prismicClient, page, locales) {
     filters: [
       prismic.filter.at('document.tags', ['pix-site']),
       prismic.filter.not('document.tags', ['fragment']),
+      prismic.filter.not('document.type', NEWS_ITEM_TYPE),
       ...supportPageFilter,
     ],
     pageSize: 100,
     page,
     lang: '*',
   });
-  const localesToBuild = locales.map(({ code }) => code);
 
-  const routes = results
+  const routes = filterDocumentsInLocales(results, locales)
     .filter(({ uid, type }) => {
       return Boolean(uid) || type === 'personas_list';
     })
-    .filter(({ lang }) => localesToBuild.includes(lang))
     .flatMap(linkResolver);
 
   return { totalPages, routes };
 }
 
-async function getSupportFaqPostRoutesToGenerate(prismicClient, locales) {
-  const localesToBuild = locales.map(({ code }) => code);
+async function getNewsItemRoutesToGenerate(prismicClient, locales) {
+  const newsItems = await prismicClient.getAllByType(NEWS_ITEM_TYPE, { lang: '*' });
 
+  return filterDocumentsInLocales(newsItems, locales)
+    .filter(({ uid }) => Boolean(uid))
+    .map(linkResolver);
+}
+
+async function getSupportFaqPostRoutesToGenerate(prismicClient, locales) {
   const personasLists = await prismicClient.getAllByType('personas_list', {
     filters: [prismic.filter.at('document.tags', ['pix-site'])],
     lang: '*',
@@ -85,7 +87,12 @@ async function getSupportFaqPostRoutesToGenerate(prismicClient, locales) {
   const faqPersonas = await prismicClient.getAllByType('support__persona_faq', { lang: '*' });
 
   return getSupportFaqPostRoutes({
-    personasLists: personasLists.filter(({ lang }) => localesToBuild.includes(lang)),
+    personasLists: filterDocumentsInLocales(personasLists, locales),
     faqPersonas,
   });
+}
+
+function filterDocumentsInLocales(documents, locales) {
+  const localesToBuild = locales.map(({ code }) => code);
+  return documents.filter(({ lang }) => localesToBuild.includes(lang));
 }

@@ -43,13 +43,20 @@ const newsPagePrefixes = {
     || nlBe.default['news-page-prefix'],
 };
 
+function getLocalePrefix(lang) {
+  return lang !== 'fr-fr' ? `/${lang}` : '';
+}
+
+export function getNewsPageUrl(lang) {
+  return `${getLocalePrefix(lang)}/${newsPagePrefixes[lang]}/`;
+}
+
 export function linkResolver(doc) {
-  const locale = doc.lang !== 'fr-fr' ? `/${doc.lang}` : '';
+  const locale = getLocalePrefix(doc.lang);
 
   // News
   if (doc.type === DOCUMENTS.NEWS_ITEM) {
-    const newsPagePrefix = newsPagePrefixes[doc.lang];
-    return `${locale}/${newsPagePrefix}/${doc.uid}`;
+    return `${getNewsPageUrl(doc.lang)}${doc.uid}`;
   }
 
   // Support pages

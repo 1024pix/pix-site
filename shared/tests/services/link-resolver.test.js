@@ -1,5 +1,28 @@
 import { DOCUMENTS, TAGS } from '../../services/document-fetcher.js';
-import { linkResolver } from '../../services/link-resolver.js';
+import { getNewsPageUrl, linkResolver } from '../../services/link-resolver.js';
+
+describe('getNewsPageUrl', () => {
+  const testCases = [
+    { lang: 'en', expectedUrl: '/en/news/' },
+    { lang: 'fr', expectedUrl: '/fr/actualites/' },
+    { lang: 'es', expectedUrl: '/es/actualidad/' },
+    { lang: 'it', expectedUrl: '/it/notizie/' },
+    { lang: 'de-at', expectedUrl: '/de-at/aktuelles/' },
+    { lang: 'fr-fr', expectedUrl: '/actualites/' },
+    { lang: 'fr-be', expectedUrl: '/fr-be/actualites/' },
+    { lang: 'nl-be', expectedUrl: '/nl-be/nieuws/' },
+  ];
+
+  testCases.forEach(({ lang, expectedUrl }) => {
+    test(`it should return ${expectedUrl} for lang ${lang}`, () => {
+      // when
+      const result = getNewsPageUrl(lang);
+
+      // then
+      expect(result).toEqual(expectedUrl);
+    });
+  });
+});
 
 describe('linkResolver', () => {
   const testCases = [
