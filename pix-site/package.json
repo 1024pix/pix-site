@@ -56,7 +56,7 @@
   },
   "overrides": {
     "@element-plus/nuxt": {
-      "@nuxt/kit": "3.21.11"
+      "@nuxt/kit": "4.7.1"
     }
   },
   "version": "5.42.0"
