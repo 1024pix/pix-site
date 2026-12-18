@@ -28,7 +28,7 @@ defineI18nRoute({
     'nl-be': '/support/[parent_persona]/[current_persona]/[post_uid]',
     es: '/support/[parent_persona]/[current_persona]/[post_uid]',
     it: '/support/[parent_persona]/[current_persona]/[post_uid]',
-    'de-AT': '/support/[parent_persona]/[current_persona]/[post_uid]',
+    'de-at': '/support/[parent_persona]/[current_persona]/[post_uid]',
   },
 });
 

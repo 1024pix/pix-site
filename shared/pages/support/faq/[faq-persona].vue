@@ -87,7 +87,7 @@ defineI18nRoute({
     'nl-be': '/support/[parent_persona]/[current_persona]',
     es: '/support/[parent_persona]/[current_persona]',
     it: '/support/[parent_persona]/[current_persona]',
-    'de-AT': '/support/[parent_persona]/[current_persona]',
+    'de-at': '/support/[parent_persona]/[current_persona]',
   },
 });
 

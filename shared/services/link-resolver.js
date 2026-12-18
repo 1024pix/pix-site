@@ -4,7 +4,8 @@ import * as frBe from '../translations/fr-be.js';
 import * as frFr from '../translations/fr-fr.js';
 import * as es from '../translations/es.js';
 import * as it from '../translations/it.js';
-import * as deAt from '../translations/de-AT.js';
+import * as deAt from '../translations/de-at.js';
+import * as nlBe from '../translations/nl-be.js';
 import { DOCUMENTS, TAGS } from './document-fetcher';
 
 const newsPagePrefixes = {
@@ -32,19 +33,30 @@ const newsPagePrefixes = {
     it.default['news-page-prefix'].body?.static
     || it.default['news-page-prefix'].b?.s
     || it.default['news-page-prefix'],
-  'de-AT':
+  'de-at':
     deAt.default['news-page-prefix'].body?.static
     || deAt.default['news-page-prefix'].b?.s
     || deAt.default['news-page-prefix'],
+  'nl-be':
+    nlBe.default['news-page-prefix'].body?.static
+    || nlBe.default['news-page-prefix'].b?.s
+    || nlBe.default['news-page-prefix'],
 };
 
+function getLocalePrefix(lang) {
+  return lang !== 'fr-fr' ? `/${lang}` : '';
+}
+
+export function getNewsPageUrl(lang) {
+  return `${getLocalePrefix(lang)}/${newsPagePrefixes[lang]}/`;
+}
+
 export function linkResolver(doc) {
-  const locale = doc.lang !== 'fr-fr' ? `/${doc.lang}` : '';
+  const locale = getLocalePrefix(doc.lang);
 
   // News
   if (doc.type === DOCUMENTS.NEWS_ITEM) {
-    const newsPagePrefix = newsPagePrefixes[doc.lang];
-    return `${locale}/${newsPagePrefix}/${doc.uid}`;
+    return `${getNewsPageUrl(doc.lang)}${doc.uid}`;
   }
 
   // Support pages

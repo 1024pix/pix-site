@@ -31,7 +31,7 @@ export default {
   'news-page-prefix': 'news',
   'news-page-title': 'News',
   'news-page-title-level-two': 'News List',
-  'news-page-no-news': 'No news available for the moment.',
+  'news-page-no-news': 'There is no news in this language yet.',
   announcement: 'Announcement',
   engineering: 'Engineering',
   event: 'Event',

@@ -1,5 +1,28 @@
 import { DOCUMENTS, TAGS } from '../../services/document-fetcher.js';
-import { linkResolver } from '../../services/link-resolver.js';
+import { getNewsPageUrl, linkResolver } from '../../services/link-resolver.js';
+
+describe('getNewsPageUrl', () => {
+  const testCases = [
+    { lang: 'en', expectedUrl: '/en/news/' },
+    { lang: 'fr', expectedUrl: '/fr/actualites/' },
+    { lang: 'es', expectedUrl: '/es/actualidad/' },
+    { lang: 'it', expectedUrl: '/it/notizie/' },
+    { lang: 'de-at', expectedUrl: '/de-at/aktuelles/' },
+    { lang: 'fr-fr', expectedUrl: '/actualites/' },
+    { lang: 'fr-be', expectedUrl: '/fr-be/actualites/' },
+    { lang: 'nl-be', expectedUrl: '/nl-be/nieuws/' },
+  ];
+
+  testCases.forEach(({ lang, expectedUrl }) => {
+    test(`it should return ${expectedUrl} for lang ${lang}`, () => {
+      // when
+      const result = getNewsPageUrl(lang);
+
+      // then
+      expect(result).toEqual(expectedUrl);
+    });
+  });
+});
 
 describe('linkResolver', () => {
   const testCases = [
@@ -17,6 +40,11 @@ describe('linkResolver', () => {
       lang: 'en',
       uid: 'test-uid',
       expectedUrl: '/en/test-uid',
+    },
+    {
+      lang: 'de-at',
+      uid: 'test-uid',
+      expectedUrl: '/de-at/test-uid',
     },
   ];
 
@@ -47,6 +75,16 @@ describe('linkResolver', () => {
         uid: 'test-uid',
         expectedUrl: '/en/news/test-uid',
       },
+      {
+        lang: 'de-at',
+        uid: 'test-uid',
+        expectedUrl: '/de-at/aktuelles/test-uid',
+      },
+      {
+        lang: 'nl-be',
+        uid: 'test-uid',
+        expectedUrl: '/nl-be/nieuws/test-uid',
+      },
     ];
 
     testCases.forEach(({ lang, uid, expectedUrl }) => {
@@ -76,6 +114,11 @@ describe('linkResolver', () => {
         tags: [TAGS.INDEX],
         lang: 'en',
         expectedUrl: '/en/',
+      },
+      {
+        tags: [TAGS.INDEX],
+        lang: 'de-at',
+        expectedUrl: '/de-at/',
       },
     ];
 

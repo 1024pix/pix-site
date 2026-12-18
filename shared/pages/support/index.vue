@@ -34,7 +34,7 @@ defineI18nRoute({
     'nl-be': '/support',
     es: '/support',
     it: '/support',
-    'de-AT': '/support',
+    'de-at': '/support',
   },
 });
 

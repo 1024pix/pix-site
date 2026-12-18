@@ -18,7 +18,7 @@ defineI18nRoute({
     'fr-fr': '/',
     'fr-be': '/',
     'nl-be': '/',
-    'de-AT': '/',
+    'de-at': '/',
   },
 });
 

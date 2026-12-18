@@ -37,9 +37,9 @@ const reachableLocales: ReachableLocale[] = [
     domain: process.env.DOMAIN_ORG,
   },
   {
-    code: 'de-AT',
-    iso: 'de-AT',
-    file: 'de-AT.js',
+    code: 'de-at',
+    iso: 'de-at',
+    file: 'de-at.js',
     name: 'Deutsch',
     icon: 'globe-europe.svg',
     domain: process.env.DOMAIN_ORG,
