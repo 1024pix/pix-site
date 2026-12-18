@@ -1,5 +1,5 @@
 import * as prismic from '@prismicio/client';
-import { getNewsPageUrl, linkResolver } from '../../shared/services/link-resolver.js';
+import { getNewsPageUrl, getSupportPageUrl, linkResolver } from '../../shared/services/link-resolver.js';
 import { getSupportFaqPostRoutes } from '../../shared/services/support-faq-post-routes.js';
 
 const NEWS_ITEM_TYPE = 'news_item';
@@ -25,19 +25,12 @@ export const getRoutesToGenerate = async function ({ locales }) {
   // The news page isn't a Prismic document, so it isn't returned by the query above
   routes.push(...locales.map(({ code }) => getNewsPageUrl(code)));
 
-  // Is it really needed?
-  if (process.env.SITE_DOMAIN === 'FR') {
-    routes.push('/support/');
-  }
+  // The support page isn't a Prismic document either
+  routes.push(...locales.map(({ code }) => getSupportPageUrl(code)));
 
   // Is it really needed?
   if (process.env.SITE_DOMAIN === 'ORG') {
     routes.push('/');
-
-    routes.push('/fr/support/');
-    routes.push('/fr-be/support/');
-    routes.push('/en/support/');
-    routes.push('/nl-be/support/');
   }
 
   console.info(`${routes.length} routes will be generated`);

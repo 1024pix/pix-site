@@ -1,5 +1,5 @@
 import { DOCUMENTS, TAGS } from '../../services/document-fetcher.js';
-import { getNewsPageUrl, linkResolver } from '../../services/link-resolver.js';
+import { getNewsPageUrl, getSupportPageUrl, linkResolver } from '../../services/link-resolver.js';
 
 describe('getNewsPageUrl', () => {
   const testCases = [
@@ -17,6 +17,29 @@ describe('getNewsPageUrl', () => {
     test(`it should return ${expectedUrl} for lang ${lang}`, () => {
       // when
       const result = getNewsPageUrl(lang);
+
+      // then
+      expect(result).toEqual(expectedUrl);
+    });
+  });
+});
+
+describe('getSupportPageUrl', () => {
+  const testCases = [
+    { lang: 'en', expectedUrl: '/en/support/' },
+    { lang: 'fr', expectedUrl: '/fr/support/' },
+    { lang: 'es', expectedUrl: '/es/support/' },
+    { lang: 'it', expectedUrl: '/it/support/' },
+    { lang: 'de-at', expectedUrl: '/de-at/support/' },
+    { lang: 'fr-fr', expectedUrl: '/support/' },
+    { lang: 'fr-be', expectedUrl: '/fr-be/support/' },
+    { lang: 'nl-be', expectedUrl: '/nl-be/support/' },
+  ];
+
+  testCases.forEach(({ lang, expectedUrl }) => {
+    test(`it should return ${expectedUrl} for lang ${lang}`, () => {
+      // when
+      const result = getSupportPageUrl(lang);
 
       // then
       expect(result).toEqual(expectedUrl);
