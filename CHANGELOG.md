@@ -1,5 +1,22 @@
 # pix-site Changelog
 
+## v5.42.0 (18/12/2026)
+
+
+### :bug: Correction
+- [#893](https://github.com/1024pix/pix-site/pull/893) [BUGFIX] Réparer des URLs cassées de pix.org.
+
+### :arrow_up: Montée de version
+- [#894](https://github.com/1024pix/pix-site/pull/894) [BUMP] Update Node.js to v22.23.5 (root).
+- [#890](https://github.com/1024pix/pix-site/pull/890) [BUMP] Update node (pix-site,.circleci,shared,pix-pro,root).
+- [#892](https://github.com/1024pix/pix-site/pull/892) [BUMP] Update vueuse monorepo to v10.11.1 (pix-site,pix-pro).
+- [#891](https://github.com/1024pix/pix-site/pull/891) [BUMP] Update playwright monorepo to v1.65.2 (pix-site,.circleci).
+- [#889](https://github.com/1024pix/pix-site/pull/889) [BUMP] Update dependency chart.js to v4.6.3 (pix-site,pix-pro).
+- [#888](https://github.com/1024pix/pix-site/pull/888) [BUMP] Update nginx Docker tag to v1.31.10.
+- [#887](https://github.com/1024pix/pix-site/pull/887) [BUMP] Update dependency slice-machine-ui to v1.26.0 (pix-site).
+- [#886](https://github.com/1024pix/pix-site/pull/886) [BUMP] Update dependency sass to v1.108.2 (shared,pix-site,pix-pro).
+- [#885](https://github.com/1024pix/pix-site/pull/885) [BUMP] Update dependency focus-trap to v7.8.0 (pix-site,pix-pro).
+
 ## v5.41.1 (09/12/2026)
 
 
