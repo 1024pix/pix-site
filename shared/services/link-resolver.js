@@ -51,6 +51,10 @@ export function getNewsPageUrl(lang) {
   return `${getLocalePrefix(lang)}/${newsPagePrefixes[lang]}/`;
 }
 
+export function getSupportPageUrl(lang) {
+  return `${getLocalePrefix(lang)}/support/`;
+}
+
 export function linkResolver(doc) {
   const locale = getLocalePrefix(doc.lang);
 
