@@ -1,5 +1,11 @@
 # pix-site Changelog
 
+## v5.43.0 (21/12/2026)
+
+
+### :building_construction: Tech
+- [#897](https://github.com/1024pix/pix-site/pull/897) [TECH] Build les pages support des nouvelles locales.
+
 ## v5.42.0 (18/12/2026)
 
 
