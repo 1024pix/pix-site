@@ -23,7 +23,7 @@ const head = useLocaleHead({
 const { client, filter } = usePrismic();
 const route = useRoute();
 
-const { data } = await useAsyncData(async () => {
+const { data } = await useAsyncData(`uri-page-${i18nLocale.value}-${route.params.uri}`, async () => {
   const formPage = await client.get({
     filters: [filter.at('my.form_page.uid', route.params.uri), filter.any('document.tags', [appConfig.site])],
     lang: i18nLocale.value,
