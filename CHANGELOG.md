@@ -1,5 +1,11 @@
 # pix-site Changelog
 
+## v5.44.0 (22/12/2026)
+
+
+### :bug: Correction
+- [#899](https://github.com/1024pix/pix-site/pull/899) [BUGFIX] Repérer la navigation entre plusieurs pages d'article support.
+
 ## v5.43.0 (21/12/2026)
 
 
